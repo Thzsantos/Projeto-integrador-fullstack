@@ -4,7 +4,7 @@ import coracaoFavoritosVerde from '../../assets/img/coracaoFavoritoVerde.svg'
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
-function ProductsCard({ image, title, reference }) {
+function ProductsCard({ image, title, reference, slug }) {
 
     const [favorito, setFavorito] = useState(false);
 
@@ -33,7 +33,7 @@ function ProductsCard({ image, title, reference }) {
 
                 <span>{reference}</span>
 
-                <Link to="/produto" className="btn-veja-mais">
+                <Link to={slug ? `/produto/${slug}` : "/produto"} className="btn-veja-mais">
                     Veja Mais
                 </Link>
 

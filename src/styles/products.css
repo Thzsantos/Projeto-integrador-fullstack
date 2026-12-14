@@ -1,7 +1,7 @@
 .section-products {
     background-color: #f8f8f8;
-    height:550px;
-    
+    min-height: 550px;
+    padding-bottom: 48px;
 }
 
 .section-products .swiper {
@@ -29,4 +29,32 @@
     margin: 0 auto;
 
 
+}
+
+.products-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 0 16px;
+}
+
+.products-tab {
+    padding: 10px 18px;
+    border-radius: 8px;
+    background-color: #ffffff;
+    border: 1px solid #E2E4DE;
+    color: var(--color-graphite, #2B303A);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.products-tab.active {
+    background-color: var(--color-primary-green, #669923);
+    border-color: var(--color-primary-green, #669923);
+    color: #ffffff;
 }

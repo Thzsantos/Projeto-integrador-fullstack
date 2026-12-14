@@ -14,17 +14,17 @@ function Services() {
         {
             image: servicesNovas,
             title: "Venda de cadeiras novas",
-            description: "Cadeiras novas para diferentes ambientes de trabalho."
+            description: "Cadeiras diretor, presidente, secretária, longarinas e gamers em conformidade com as normas de ergonomia."
         },
         {
             image: servicesReforma,
             title: "Reforma de cadeiras",
-            description: "Reforma completa com troca de peças, revitalização e acabamento profissional."
+            description: "Reforma completa com troca de peças, ajustes ergonômicos, limpeza técnica e recuperação estética."
         },
         {
             image: servicesEstofamento,
             title: "Troca de estofamento",
-            description: "Renovamos estofamento com conforto e variedade de tecidos."
+            description: "Renovação de estofamento com revestimentos em couro, tecidos e poliéster para uso corporativo."
         },
         {
             image: servicesManutencao,

@@ -1,105 +1,112 @@
-import logo from '../../assets/img/logo-principal.svg'
-import coração from '../../assets/img/icon-coração.png'
-import lupa from '../../assets/img/Lupa-pesquisa.svg'
-import carrinho from '../../assets/img/icon-carrinho.png'
-import login from '../../assets/img/icon-login.png'
-import { useState } from 'react';
-import { ChevronDown } from "lucide-react";
-import '../../styles/header.css'
+import { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, ChevronUp, Heart, Menu, X } from 'lucide-react';
+import logo from '../../assets/img/logo-principal.svg';
+import '../../styles/header.css';
 
-function Header() {
+const PRODUTO_CATEGORIAS = [
+  { label: 'Vision Gamer', to: '/produto/vision-gamer' },
+  { label: 'Presidente Brizza', to: '/produto/presidente-brizza' },
+  { label: 'Secretária Sky - Addit', to: '/produto/secretaria-sky-addit' },
+  { label: 'Diretor Pollux', to: '/produto/diretor-pollux' },
+  { label: 'Cadeiras Fixas', to: '/produto/cadeiras-fixas' },
+  { label: 'Sofás e Poltronas', to: '/produto/sofas-e-poltronas' },
+  { label: 'Mesas e Estações', to: '/produto/mesas-e-estacoes' },
+  { label: 'Macas e Mochos', to: '/produto/macas-e-mochos' },
+  { label: 'Armários', to: '/produto/armarios' },
+];
 
+function Header({ favoritesCount = 0 }) {
+  const [abrirProdutos, setAbrirProdutos] = useState(false);
+  const [menuAberto, setMenuAberto] = useState(false);
+  const dropdownRef = useRef(null);
 
-    const [abrirProdutos, setAbrirProdutos] = useState(false);
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+        setAbrirProdutos(false);
+      }
+    }
 
-    return (
-        <header className="header">
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
 
-            <div className="header-content">
-                <div className="logo">
-                    <img src={logo} alt="logo da empresa Renoforma" />
+  return (
+    <header className="header">
+      <div className="header-content">
+        <Link to="/" className="logo">
+          <img src={logo} alt="Logo da empresa Renoforma" />
+        </Link>
+
+        <nav className={`menu ${menuAberto ? 'menu-open' : ''}`}>
+          <Link to="/" onClick={() => setMenuAberto(false)}>Home</Link>
+          <a href="/#sobre-nos" onClick={() => setMenuAberto(false)}>Sobre Nós</a>
+          <a href="/#nossos-servicos" onClick={() => setMenuAberto(false)}>Nossos Serviços</a>
+
+          <div
+            className="menu-dropdown"
+            ref={dropdownRef}
+            onMouseEnter={() => setAbrirProdutos(true)}
+            onMouseLeave={() => setAbrirProdutos(false)}
+          >
+            <button
+              type="button"
+              className={`menu-dropdown-trigger ${abrirProdutos ? 'active' : ''}`}
+              onClick={() => setAbrirProdutos((prev) => !prev)}
+              aria-expanded={abrirProdutos}
+            >
+              <span>Nossos Produtos</span>
+              {abrirProdutos ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+
+            {abrirProdutos && (
+              <div className="dropdown-produtos">
+                <div className="categorias">
+                  {PRODUTO_CATEGORIAS.map((item) => (
+                    <Link
+                      key={item.label}
+                      to={item.to}
+                      onClick={() => {
+                        setAbrirProdutos(false);
+                        setMenuAberto(false);
+                      }}
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
+              </div>
+            )}
+          </div>
 
-                <div className="container-menu">
-                    <nav className="menu">
-                        <a href="#hero">Home</a>
-                        <a href="#sobre-nos">Sobre Nós</a>
-                        <a href="#nossos-servicos">Nossos Serviços</a>
+          <a href="/#localizacao" className="menu-contatos" onClick={() => setMenuAberto(false)}>
+            <span>Contatos</span>
+            <ChevronDown size={16} />
+          </a>
 
-                        <div className="menu-produtos-seta">
+          <Link to="/admin" onClick={() => setMenuAberto(false)}>Admin</Link>
+        </nav>
 
-                            <a href="#produtos">
-                                Nossos Produtos
-                            </a>
+        <div className="header-actions">
+          <button type="button" className="favorites-btn" aria-label="Favoritos">
+            <Heart size={22} strokeWidth={1.75} />
+            <span className="favorites-badge">{favoritesCount}</span>
+          </button>
 
-                            <button className="dropdown-btn"
-                                onClick={() => setAbrirProdutos(!abrirProdutos)}
-                            >
-                                <ChevronDown size={18} />
-                            </button>
-
-                            {
-                                abrirProdutos && (
-                                    <div className='dropdown-produtos'>
-
-                                        <div className="categorias">
-                                            <a href="#">Vison Gamer</a>
-                                            <a href="#">Presidente Brizza</a>
-                                            <a href="#">Secretaria Sky - Addit</a>
-                                            <a href="#">Diretor Pollux</a>
-                                            <a href="#">Loganrinas - Modelos</a>
-                                            <a href="#">Sófas Recepção</a>
-                                            <a href="#">Mesas Estação de Trabalho</a>
-                                            <a href="#">Macas e Mochos</a>
-                                            <a href="#">Armários - Modelos</a>
-
-                                        </div>
-                                    </div>
-                                )
-                            }
-
-                        </div>
-
-                        <a href="#">Contatos</a>
-                    </nav>
-
-                    <div className="search">
-                        <input
-                            type="text"
-                            placeholder="O que está procurando ?"
-                        />
-
-                        <button className="search-btn">
-                            <img src={lupa} alt="ícone Lupa de pesquisa" />
-                        </button>
-
-
-                    </div>
-
-                    <div className="login">
-                        <button>
-                            <img src={login} alt="ícone de login" />
-                        </button>
-                    </div>
-
-                    <div className="favorites">
-                        <button>
-                            <img src={coração} alt="ícone de coração" />
-                        </button>
-                    </div>
-
-                    <div className="carrinho">
-                        <button>
-                            <img src={carrinho} alt="ícone de carrinho" />
-                        </button>
-                    </div>
-
-                </div>
-
-
-            </div>
-        </header >
-    )
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setMenuAberto((prev) => !prev)}
+            aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuAberto}
+          >
+            {menuAberto ? <X size={24} /> : <Menu size={24} />}
+          </button>
+        </div>
+      </div>
+    </header>
+  );
 }
 
-export default Header
+export default Header;

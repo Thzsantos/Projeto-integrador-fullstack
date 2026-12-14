@@ -7,17 +7,13 @@ body {
 .cadastro-page {
   position: relative;
   min-height: 100vh;
-  background: #fff;
+  background: var(--color-bg-offwhite, #F7F7F4);
   overflow: hidden;
 }
 
-/* Fundo verde com curvas brancas nos cantos */
+/* Fundo limpo sem onda artificial */
 .cadastro-wave {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
+  display: none;
 }
 
 .cadastro-main {
@@ -30,10 +26,10 @@ body {
 }
 
 .cadastro-title {
-    
-  font-size: 36px;
-  font-weight: 500;
-  color: #fff;
+  font-family: var(--font-title);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--color-graphite, #2B303A);
   text-align: center;
 }
 

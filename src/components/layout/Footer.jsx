@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import '../../styles/footer.css'
 
 import iconeWpp from '../../assets/img/ícone-wpp-footer.svg'
@@ -24,11 +25,11 @@ function Footer() {
 
                 <div className="footer-renoforma">
                     <h3>Renoforma</h3>
-                    <a href="">Home</a>
-                    <a href="">Nossos Seviços</a>
-                    <a href="">Nossos Produtos</a>
-                    <a href="">Sobre Nós</a>
-                    <a href="">Nossa Localização</a>
+                    <Link to="/">Home</Link>
+                    <a href="/#nossos-servicos">Nossos Serviços</a>
+                    <a href="/#produtos">Nossos Produtos</a>
+                    <a href="/#sobre-nos">Sobre Nós</a>
+                    <a href="/#localizacao">Nossa Localização</a>
                 </div>
 
                 <div className="footer-atendimento">
@@ -36,22 +37,22 @@ function Footer() {
 
                     <div className="footer-item">
                         <img src={iconeTelefone} alt="ícone de um telefone" />
-                        <p>(11) 5920-8723</p>
+                        <a href="tel:+551159208723">(11) 5920-8723</a>
                     </div>
                     <div className="footer-item">
                         <img src={iconeTelefone} alt="ícone de um telefone" />
-                        <p>(11) 5920-8107</p>
+                        <a href="tel:+551159208107">(11) 5920-8107</a>
                     </div>
 
                     <div className="footer-item">
-                        <img src={iconeTelefone} alt="ícone do aplicativo do whatsapp" />
-                        <p>(11) 99952-6448</p>
+                        <img src={iconeWpp} alt="ícone do aplicativo do whatsapp" />
+                        <a href="https://wa.me/5511999526448" target="_blank" rel="noopener noreferrer">(11) 99952-6448</a>
 
                     </div>
 
                     <div className="footer-item">
                         <img src={iconeEmail} alt="ícone de uma carta" />
-                        <p>giroforma@giroforma.com.br</p>
+                        <a href="mailto:giroforma@giroforma.com.br">giroforma@giroforma.com.br</a>
 
                     </div>
 
